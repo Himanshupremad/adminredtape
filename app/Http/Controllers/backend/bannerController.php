@@ -5,8 +5,8 @@ namespace App\Http\Controllers\backend;
 use App\Http\Controllers\Controller;
 use App\Models\banner;
 use Illuminate\Http\Request;
-use Illuminate\Support\str;
-use Laravel\Mcp\Request as McpRequest;
+use Illuminate\Support\Str;
+
 
 class bannerController extends Controller
 {

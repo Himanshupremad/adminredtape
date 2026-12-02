@@ -35,7 +35,7 @@
                                             @foreach ($sliders as $slider)
                                                 <tr>
                                                     <th>{{ $slider->id }}</th>
-                                                    <th><img src="{{ asset($slider->image) }}" alt=""
+                                                    <th><img src="{{ asset('public/' . $slider->image) }}" alt=""
                                                             width="50px"></th>
                                                 
                                                 <td>
@@ -43,8 +43,10 @@
                                                         <a href="{{ route('slider.edit', $slider->id) }}"
                                                             class="btn btn-sm btn-warning">Edit</a>
 
-                                                        <button type="button" class="btn btn-sm btn-danger delete-btn"
-                                                            data-id="{{ $slider->id }}">Delete</button>
+                                                          <button type="button" class="btn btn-sm btn-danger delete-btn"
+                                                                data-url="{{ route('slider.destroy', $slider->id) }}">
+                                                                Delete
+                                                            </button>
                                                     </div>
                                                 </td>
                                                 </tr>
@@ -59,41 +61,55 @@
             </div>
         </div>
     </div>
-
     <!-- AJAX Core Handling Script -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"
         integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
     <script>
         $(document).ready(function() {
-            $('.delete-btn').on('click', function() {
-                var sliderId = $(this).data('id');
-                var row = $(this).closest('tr');
 
-                if (confirm("Kya aap sach me is product ko delete karna chahte hain?")) {
+            $(document).on('click', '.delete-btn', function() {
+
+                var button = $(this);
+                var url = button.data('url');
+                var row = button.closest('tr');
+
+                if (confirm("Kya aap sach me is banner ko delete karna chahte hain?")) {
+
                     $.ajax({
-                        url: "/slider/" +
-                            sliderId,
+                        url: url,
                         type: 'DELETE',
-                        data: {
-                            "_token": $('meta[name="csrf-token"]').attr('content')
+
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
+
                         success: function(response) {
+
                             if (response.success) {
+
                                 row.fadeOut(400, function() {
                                     $(this).remove();
                                 });
+
                                 alert(response.message);
+
                             } else {
-                                alert(response.message || 'Kuch gadbad hui.');
+                                alert(response.message);
                             }
                         },
-                        error: function() {
-                            alert('Kuch gadbad hui, kripya dubara try karein.');
+
+                        error: function(xhr) {
+
+                            console.log(xhr.responseText);
+
+                            alert('Delete failed! Error: ' + xhr.status);
                         }
                     });
                 }
             });
+
         });
     </script>
 @endsection

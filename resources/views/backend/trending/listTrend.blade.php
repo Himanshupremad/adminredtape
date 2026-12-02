@@ -35,9 +35,9 @@
                                             @foreach ($trends as $trend)
                                                 <tr>
                                                     <td>{{ $trend->id }}</td>
-                                                    <td><img src="{{ asset($trend->image) }}" alt="Img" width="50">
+                                                    <td><img src="{{ asset('public/' . $trend->image) }}" alt="Img" width="50">
                                                     </td>
-                                                    <td><img src="{{ asset($trend->image1) }}" alt="Img1"
+                                                    <td><img src="{{ asset('public/' . $trend->image1) }}" alt="Img1"
                                                             width="50"></td>
                                                     <td data-bs-toggle="modal"
                                                         data-bs-target="#descModal{{ $trend->id }}"
@@ -80,9 +80,12 @@
                                                         <div class="d-flex gap-1">
                                                             <a href="{{ route('trending.edit', $trend->id) }}"
                                                                 class="btn btn-sm btn-warning">Edit</a>
-                                                            <!-- Delete Button Added Here -->
+                                                            
+                                                           
                                                             <button type="button" class="btn btn-sm btn-danger delete-btn"
-                                                                data-id="{{ $trend->id }}">Delete</button>
+                                                                data-url="{{ route('trending.destroy', $trend->id) }}">
+                                                                Delete
+                                                            </button>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -99,39 +102,54 @@
     </div>
 
     <!-- AJAX Core Handling Script -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"
-        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script> <!-- jQuery URL ko correct kiya hai -->
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
     <script>
         $(document).ready(function() {
-            $('.delete-btn').on('click', function() {
-                var productId = $(this).data('id');
-                var row = $(this).closest('tr');
+
+            $(document).on('click', '.delete-btn', function() {
+
+                var button = $(this);
+                var url = button.data('url');
+                var row = button.closest('tr');
 
                 if (confirm("Kya aap sach me is product ko delete karna chahte hain?")) {
+
                     $.ajax({
-                        url: "/product/" +
-                        productId, // Agar aapka route /trending/ hai toh ise badal kar "/trending/" + productId kar lein
+                        url: url,
                         type: 'DELETE',
-                        data: {
-                            "_token": $('meta[name="csrf-token"]').attr('content')
+
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
+
                         success: function(response) {
+
                             if (response.success) {
+
                                 row.fadeOut(400, function() {
                                     $(this).remove();
                                 });
+
                                 alert(response.message);
+
                             } else {
-                                alert(response.message || 'Kuch gadbad hui.');
+                                alert(response.message);
                             }
                         },
-                        error: function() {
-                            alert('Kuch gadbad hui, kripya dubara try karein.');
+
+                        error: function(xhr) {
+
+                            console.log(xhr.responseText);
+
+                            alert('Delete failed! Error: ' + xhr.status);
                         }
                     });
                 }
             });
+
         });
     </script>
 @endsection

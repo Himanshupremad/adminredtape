@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    <link rel="stylesheet" href="{{ asset('frontend/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('public/frontend/style.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
@@ -34,7 +34,7 @@
             <nav class="navbar navbar-light bg-light navhdr">
                 <div class="container">
                     <div class="mx-auto me-5 logimg">
-                        <img src="{{ asset('frontend/image/img1.webp') }}" alt="">
+                        <img src="{{ asset('public/frontend/image/img1.webp') }}" alt="">
                     </div>
                     <form class="d-flex justify-content-between forms">
                         <div class="input-group me-4">
@@ -192,7 +192,7 @@
         <div class="carousel-inner">
             @foreach ($banners as $key => $banner)
                 <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
-                    <img src="{{ asset($banner->image) }}" class="d-block w-100" alt="Banner Image">
+                    <img src="{{ asset('public/' . $banner->image) }}" class="d-block w-100" alt="Banner Image">
                 </div>
             @endforeach
         </div>
@@ -212,7 +212,7 @@
 
     <div class="banner my-4">
 
-        <img src="{{ asset('frontend/image/img7.webp') }}" alt="">
+        <img src="{{ asset('public/frontend/image/img7.webp') }}" alt="">
 
     </div>
 
@@ -243,7 +243,7 @@
 
     <div class="container-fluid my-3">
         <div class="img12">
-            <img src="{{ asset('frontend/image/img12.webp') }}" alt="">
+            <img src="{{ asset('public/frontend/image/img12.webp') }}" alt="">
         </div>
     </div>
 
@@ -251,14 +251,14 @@
         <div class="row my-5">
             <div class="col-md-8">
                 <div class="img13 ">
-                    <img src="{{ asset('frontend/image/img13.webp') }}" class="w-100 object-fit-cover "
+                    <img src="{{ asset('public/frontend/image/img13.webp') }}" class="w-100 object-fit-cover "
                         alt="Responsive image" style="height: 600px;">
                 </div>
 
             </div>
             <div class="col-md-4">
                 <div class="img14 ">
-                    <img src="{{ asset('frontend/image/img14.webp') }}" class="w-100 object-fit-cover"
+                    <img src="{{ asset('public/frontend/image/img14.webp') }}" class="w-100 object-fit-cover"
                         alt="Responsive image" style="height: 600px;">
                 </div>
 
@@ -294,9 +294,9 @@
                         <div class="cards h-100">
 
                             <div class="main-img-container text-center">
-                                <img class="interactive-image" src="{{ asset($trend->image) }}"
-                                    data-default="{{ asset($trend->image) }}"
-                                    data-hover="{{ asset($trend->image1) }}" alt="Main Product Image" width="250"
+                                <img class="interactive-image" src="{{ asset('public/' . $trend->image) }}"
+                                    data-default="{{ asset('public/' . $trend->image) }}"
+                                    data-hover="{{ asset('public/' . $trend->image1) }}" alt="Main Product Image" width="250"
                                     style="cursor: pointer; transition: all 0.3s ease;">
                             </div>
 
@@ -332,17 +332,17 @@
                     <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
                         <div class="row g-2">
 
-                            <div class="col-3"><img src="{{ asset($slider->image) }}" class="d-block w-100" h-100
+                            <div class="col-3"><img src="{{ asset('public/' . $slider->image) }}" class="d-block w-100" h-100
                                     alt="iamge"></div>
 
-                            <div class="col-3"><img src="{{ asset($slider->image) }}" class="d-block w-100" h-100
+                            <div class="col-3"><img src="{{ asset('public/' . $slider->image) }}" class="d-block w-100" h-100
                                     alt="iamge"></div>
 
-                            <div class="col-3"><img src="{{ asset($slider->image) }}" class="d-block w-100" h-100
+                            <div class="col-3"><img src="{{ asset('public/' . $slider->image) }}" class="d-block w-100" h-100
                                     alt="iamge"></div>
 
 
-                            <div class="col-3"><img src="{{ asset($slider->image) }}" class="d-block w-100" h-100
+                            <div class="col-3"><img src="{{ asset('public/' . $slider->image) }}" class="d-block w-100" h-100
                                     alt="iamge"></div>
 
                         </div>
@@ -357,7 +357,7 @@
             <tr>
                 <th>{{ $show->id }}</th>
                 <video width="100%" height="auto" controls autoplay muted loop>
-                    <source src="{{ asset($show->video) }}" type="video/mp4">
+                    <source src="{{ asset('public/' . $show->video) }}" type="video/mp4">
                 </video>
             </tr>
         @endforeach
